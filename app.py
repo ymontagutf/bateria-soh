@@ -69,11 +69,13 @@ st.html("""
   div[data-testid="stMetricValue"] {color:#116658; font-weight: 700;}
   div[data-testid="stVerticalBlockBorderWrapper"] {border-radius: 1rem;}
 </style>
+""")
+st.markdown("""
 <section class="battery-hero">
   <h1>Salud de batería</h1>
   <p>Estima el rango de estado de salud (SOH) de una batería de vehículo eléctrico a partir de cinco mediciones.</p>
 </section>
-""")
+""", unsafe_allow_html=True)
 
 form_column, result_column = st.columns([1.15, 1], gap="medium")
 with form_column:
@@ -89,7 +91,7 @@ with form_column:
                 format="%.4f", placeholder="Introduce una medición",
                 help=help_text, key=f"field_{index}",
             ))
-        submitted = st.form_submit_button("Estimar SOH", type="primary", width="stretch")
+        submitted = st.form_submit_button("Estimar SOH", type="primary")
     if submitted:
         st.session_state.pop("result", None)
         if any(value is None or not np.isfinite(value) for value in inputs):

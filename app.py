@@ -6,6 +6,7 @@ import numpy as np
 import streamlit as st
 
 from model import NEIGHBORS, classify
+from explore import comparison, exploration, project
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = (
@@ -77,7 +78,16 @@ st.markdown("""
 </section>
 """, unsafe_allow_html=True)
 
-form_column, result_column = st.columns([1.15, 1], gap="medium")
+estimator, introduction, analysis, models = st.tabs(
+    ["Estimador", "Proyecto", "Análisis exploratorio", "Comparación de modelos"]
+)
+with introduction:
+    project()
+with analysis:
+    exploration()
+with models:
+    comparison()
+form_column, result_column = estimator.columns([1.15, 1], gap="medium")
 with form_column:
     st.subheader("Mediciones")
     st.button("Cargar ejemplo", on_click=set_example)

@@ -20,8 +20,8 @@
     try {
       const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.83.0/build/stlite.js");
       const files = Object.fromEntries(
-        ["app.py", "model.py", "knn.npz", "metrics.json", "explore.py", "figuras.zip"].map(
-          name => [name, { url: new URL(`${name}?v=3`, document.baseURI).href }]
+        ["app.py", "model.py", "knn.npz", "metrics.json", "explore.py", "figuras.zip", "portada.png"].map(
+          name => [name, { url: new URL(`${name}?v=4`, document.baseURI).href }]
         )
       );
       mount({

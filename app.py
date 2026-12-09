@@ -87,6 +87,15 @@ with analysis:
     exploration()
 with models:
     comparison()
+with estimator:
+    st.image(str(ROOT / "portada.png"), use_container_width=True)
+    st.html("""
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;line-height:1.4;margin-bottom:1rem">
+      <div><strong>Datos del vehículo</strong><br>Introduce las cinco mediciones.</div>
+      <div><strong>Comparación con KNN</strong><br>El modelo busca los cinco registros más parecidos.</div>
+      <div><strong>Salud estimada</strong><br>Sus votos indican un rango de capacidad respecto a la batería nueva.</div>
+    </div>
+    """)
 form_column, result_column = estimator.columns([1.15, 1], gap="medium")
 with form_column:
     st.subheader("Mediciones")

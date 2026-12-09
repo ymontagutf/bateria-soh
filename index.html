@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estima el estado de salud de una batería eléctrica a partir de cinco mediciones.">
+  <title>Salud de batería</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.83.0/build/stlite.css">
+  <style>
+    body { margin: 0; background: #f4f8f7; }
+    #root { min-height: 100vh; }
+    #loading { padding: 3rem 1.5rem; color: #183d38; font: 1rem system-ui; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="root"><p id="loading" role="status">Cargando el estimador de salud de batería…</p></div>
+  <noscript>Activa JavaScript para ejecutar Python en el navegador.</noscript>
+  <script type="module">
+    const root = document.querySelector("#root");
+    try {
+      const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.83.0/build/stlite.js");
+      const files = Object.fromEntries(
+        ["app.py", "model.py", "knn.npz", "metrics.json"].map(
+          name => [name, { url: new URL(name, document.baseURI).href }]
+        )
+      );
+      mount({
+        entrypoint: "app.py",
+        files,
+        requirements: ["numpy"],
+        streamlitConfig: {
+          "client.toolbarMode": "viewer",
+          "theme.base": "light",
+          "theme.primaryColor": "#147969",
+          "theme.backgroundColor": "#f4f8f7",
+          "theme.secondaryBackgroundColor": "#e7f1ee",
+          "theme.textColor": "#142d32"
+        }
+      }, root);
+    } catch (error) {
+      document.querySelector("#loading").textContent =
+        "No se pudo iniciar el estimador. Comprueba tu conexión y recarga la página.";
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

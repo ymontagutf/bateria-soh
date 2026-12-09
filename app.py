@@ -75,6 +75,7 @@ st.markdown("""
 <section class="battery-hero">
   <h1>Salud de batería</h1>
   <p>Estima el rango de estado de salud (SOH) de una batería de vehículo eléctrico a partir de cinco mediciones.</p>
+  <p><strong>Autores</strong> · José Valentín Restrepo, Esteban Gómez y Yeison Montagut</p>
 </section>
 """, unsafe_allow_html=True)
 

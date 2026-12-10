@@ -1,0 +1,8 @@
+{
+  "name": "bateria-soh-asistente",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "ratelimits": [
+    {"name": "LIMITER", "namespace_id": "784321", "simple": {"limit": 6, "period": 60}}
+  ]
+}

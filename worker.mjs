@@ -65,7 +65,7 @@ export default {
       const result = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json"},
-        body: JSON.stringify({model: env.GROQ_MODEL, messages, max_completion_tokens: 700}),
+        body: JSON.stringify({model: env.GROQ_MODEL, messages, reasoning_effort: "low", max_completion_tokens: 1800}),
         signal: AbortSignal.timeout(30000),
       });
       if (!result.ok) return reply(result.status === 429 ? 429 : 502, {});
@@ -76,3 +76,4 @@ export default {
     }
   },
 };
+

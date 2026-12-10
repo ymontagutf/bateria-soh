@@ -7,6 +7,7 @@ import streamlit as st
 
 from model import NEIGHBORS, classify
 from explore import comparison, exploration, project
+from assistant_soh import ENDPOINT, ask, assistant_panel, explain, reset_dialog
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = (
@@ -34,6 +35,7 @@ def load_model():
 
 
 def set_example():
+    reset_dialog()
     for index, (value, factor) in enumerate(zip(metadata["example"], DISPLAY_FACTOR)):
         st.session_state[f"field_{index}"] = value * factor
     st.session_state.pop("result", None)
@@ -46,7 +48,7 @@ def show_result(values, category, votes):
         int(votes[category - 1]) / NEIGHBORS,
         text=f"{votes[category - 1]} de {NEIGHBORS} vecinos votaron por esta categoría",
     )
-    st.caption("Los votos indican coincidencia entre vecinos. No equivalen a una probabilidad calibrada.")
+    explain({"categoria": category, "votos": votes.tolist()})
     outside = [
         field[0] for i, field in enumerate(FIELDS)
         if not metadata["range_min"][i] <= values[i] <= metadata["range_max"][i]
@@ -55,7 +57,7 @@ def show_result(values, category, votes):
         st.warning("Fuera del rango de entrenamiento · " + ", ".join(outside))
     with st.expander("Ver todos los votos"):
         for i, (interval, vote) in enumerate(zip(RANGES, votes), start=1):
-            st.write(f"**{i}** · {interval} · {vote}/{NEIGHBORS}")
+            st.write(f"**{i}** · {interval} · {vote}/{NEIGHBORS} · {vote / NEIGHBORS:.0%}")
 
 
 metadata, points, classes = load_model()
@@ -111,8 +113,13 @@ with form_column:
                 format="%.4f", placeholder="Introduce una medición",
                 help=help_text, key=f"field_{index}",
             ))
+        share = False
+        if ENDPOINT:
+            share = st.checkbox("Recibir un comentario de Groq", value=True)
+            st.caption("Al estimar con esta opción, las cinco mediciones, la categoría y los votos se envían a Cloudflare y Groq. Cada estimación inicia una conversación nueva.")
         submitted = st.form_submit_button("Estimar SOH", type="primary")
     if submitted:
+        reset_dialog()
         st.session_state.pop("result", None)
         if any(value is None or not np.isfinite(value) for value in inputs):
             st.error("Completa las cinco mediciones con valores numéricos.")
@@ -120,12 +127,29 @@ with form_column:
             values = np.array(inputs) / DISPLAY_FACTOR
             category, votes = classify(values, points, classes)
             st.session_state["result"] = (values, category, votes)
+            if share:
+                st.session_state.case = {
+                    "mediciones": {field[0]: value for field, value in zip(FIELDS, inputs)},
+                    "categoria": category,
+                    "grado": QUALIFICATIONS[category - 1],
+                    "intervalo_SOH": RANGES[category - 1],
+                    "votos": votes.tolist(),
+                    "apoyo_porcentaje": int(votes.max()) * 20,
+                    "fuera_de_rango": [
+                        field[0] for i, field in enumerate(FIELDS)
+                        if not metadata["range_min"][i] <= values[i] <= metadata["range_max"][i]
+                    ],
+                }
+                ask("Interpreta esta estimación y explica el apoyo a la clase predicha.", automatic=True)
 
 with result_column:
     with st.container(border=True):
         st.subheader("Estimación")
         if "result" in st.session_state:
             show_result(*st.session_state["result"])
+            if st.session_state.get("automatic_comment"):
+                st.markdown("**Interpretación de Groq**")
+                st.text(st.session_state.automatic_comment)
             st.caption("Resultado calculado con las últimas mediciones enviadas.")
         else:
             st.write("Introduce las mediciones o carga un ejemplo y selecciona **Estimar SOH**.")
@@ -142,3 +166,6 @@ with result_column:
             "La capacidad de generalizar a otras baterías sigue sin verificarse."
         )
         st.caption("La estimación se calcula en tu navegador cuando usas la versión de GitHub Pages.")
+
+with estimator:
+    assistant_panel()

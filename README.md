@@ -31,3 +31,9 @@ Se reproduce el **experimento 2 de la primera comparación** de `Proyecto_VTE_YM
 La app convierte kilómetros a metros y SOC porcentual a fracción. Muestra votos del modelo sobre siete intervalos de SOH. Para empates exactos en la distancia del quinto vecino, la inferencia portátil prioriza el orden de entrenamiento. El entrenamiento verifica las predicciones y los votos frente a scikit-learn sobre una muestra de 256 registros de prueba.
 
 `metrics.json` registra la evaluación reproducida y la huella del dataset. La partición original separa registros. El único valor de `BATT` aparece en ambos conjuntos. La capacidad de generalizar a otras baterías sigue sin verificarse.
+
+## Asistente de batería
+
+KNN calcula la clase en el dispositivo. Si se activa el comentario, Cloudflare y Groq reciben las cinco mediciones, la predicción y sus votos. Las preguntas incluyen hasta seis mensajes anteriores. Se puede borrar el contexto de la sesión. El asistente puede equivocarse.
+
+El Worker usa el secreto cifrado GROQ_API_KEY y la variable GROQ_MODEL (openai/gpt-oss-120b). Conserva ambas al actualizar el servicio. LIMITER admite seis solicitudes por minuto por IP y ubicación de Cloudflare. El límite es aproximado y no constituye un tope global de gasto. El navegador solo admite consultas desde el origen publicado. Para probar el chat en local usa Streamlit con Python.

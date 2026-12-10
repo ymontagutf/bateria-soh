@@ -20,14 +20,14 @@
     try {
       const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@0.83.0/build/stlite.js");
       const files = Object.fromEntries(
-        ["app.py", "model.py", "knn.npz", "metrics.json", "explore.py", "figuras.zip", "portada.png"].map(
-          name => [name, { url: new URL(`${name}?v=5`, document.baseURI).href }]
+        ["app.py", "model.py", "knn.npz", "metrics.json", "explore.py", "figuras.zip", "portada.png", "assistant_soh.py"].map(
+          name => [name, { url: new URL(`${name}?v=6`, document.baseURI).href }]
         )
       );
       mount({
         entrypoint: "app.py",
         files,
-        requirements: ["numpy"],
+        requirements: ["numpy", "requests"],
         streamlitConfig: {
           "client.toolbarMode": "viewer",
           "theme.base": "light",

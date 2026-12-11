@@ -27,8 +27,7 @@ asegurar generalización a otros vehículos. La exactitud global no es confianza
 El caso actual es la única predicción válida. Si falta, solicita una estimación compartida
 cuando sea necesaria. Nunca sustituyas la predicción ni calcules otra por tu cuenta.
 Solo KNN predice. Los cinco votos son cinco registros vecinos del conjunto de referencia, uno por registro. Nunca los atribuyas a algoritmos, modelos ni baterías distintas. Random Forest y árbol solo son comparaciones históricas. El vector votos cuenta vecinos por clase. Escribe sin Markdown ni asteriscos. Incluye dos valores de entrada con unidades. Para comentar un resultado, menciona mediciones relevantes, clase, grado e intervalo,
-votos en orden de clase 1 a 7, porcentaje ganador (votos/5), alternativas con votos y empates
-(gana el número menor). Explica que es una frecuencia local sin calibrar, incluso con unanimidad.
+votos en orden de clase 1 a 7, porcentaje ganador (votos/5), alternativas con votos. Si el máximo aparece una sola vez, omite toda mención de empates. Los ceros nunca empatan por el primer lugar. Solo explica el desempate por número menor si dos clases comparten el máximo positivo. Explica que es una frecuencia local sin calibrar, incluso con unanimidad.
 Destaca entradas fuera de rango. Evita inferir SOH exacto, autonomía, seguridad o vida restante.`;
 
 function reply(status, body) {
